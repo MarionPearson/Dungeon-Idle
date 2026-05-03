@@ -20,7 +20,8 @@ public class GameController : MonoBehaviour
     void Start()
     {
         Debug.Log("GameController STARTED");
-        shop.OnEconomyChanged += HandleSale;
+        shop.OnChitsGained += OnChitsGained;
+        shop.OnStatsChanged += UpdateUI;
         UpdateUI();
     }
 
@@ -31,16 +32,16 @@ public class GameController : MonoBehaviour
     
     public void OnSellButtonClicked()
     {
-        Debug.Log("Manual sale triggered!");
+        // Debug.Log("Manual sale triggered!");
         shop.TriggerManualSale();
     }
 
     void UpdateUI()
     {
-        SetChits(player.chits, shop.ChitsPerSecond);
+        UpdateChits(player.chits, shop.ChitsPerSecond);
     }
     
-    void HandleSale(float chitAmount)
+    void OnChitsGained(float chitAmount)
     {
         player.chits += chitAmount;
         SpawnChitPopup(chitAmount);
@@ -53,14 +54,14 @@ public class GameController : MonoBehaviour
         shop.ApplyModifier(player, upgrade);
     }
     
-    public void SetChits(float value, float rate)
+    public void UpdateChits(float value, float rate)
     {
         hudController.UpdateChits(value, rate);
     }
     
     void SpawnChitPopup(float amount)
     {
-        Debug.Log("Spawning popup");
+        // Debug.Log("Spawning popup");
 
         GameObject obj = Instantiate(floatingChitPrefab, uiCanvas.transform, false);
 
